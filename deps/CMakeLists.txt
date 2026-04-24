@@ -31,7 +31,9 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Windows")
     set(PlatformFolder "win32")
 elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
     set(PlatformFolder "darwin")
-    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
+    if (NOT DEFINED CMAKE_OSX_ARCHITECTURES OR CMAKE_OSX_ARCHITECTURES STREQUAL "")
+        set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
+    endif()
 
     # This is neccesary to avoid macports/homebrew libraries to be seen
     # these break universal builds.
